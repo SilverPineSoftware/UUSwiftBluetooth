@@ -79,7 +79,7 @@ public class UUCentralManagerDelegate: NSObject, CBCentralManagerDelegate
             return
         }
         
-        UULog.debug(tag: LOG_TAG, message: "peripheral: \(peripheral), RSSI: \(RSSI), advertisement: \(advertisementData)")
+        UULog.debug(tag: LOG_TAG, message: "didDiscover - peripheral: \(peripheral), RSSI: \(RSSI), advertisement: \(advertisementData)")
 
         block(peripheral, advertisementData, RSSI)
     }
