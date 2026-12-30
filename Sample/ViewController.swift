@@ -295,34 +295,6 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
         }
     }
     
-    /*
-    func exportService()
-    {
-        guard let p = model else { return }
-        
-        self.exportingPripheralProgressText = "Exporting\nPeripheral"
-        self.isExportingPeripheral = true
-        let op = UUExportPeripheralOperation(p, centralManager: UUBluetooth.shared.centralManager)
-        op.start
-        { exportResult, exportError in
-            
-            if let result = exportResult
-            {
-                UULog.debug(tag: LOG_TAG, message: "Export: \(result.uuToJsonString(true))")
-                self.saveExportedFile(p, result)
-            }
-            else
-            {
-                DispatchQueue.main.async
-                {
-                    self.isExportingPeripheral = false
-                    self.exportError = exportError
-                    self.exportErrorVisible = true
-                }
-            }
-        }
-    }*/
-    
     private func saveExportedFile(_ peripheral: UUPeripheral, _ result: UUPeripheralRepresentation)
     {
         if let data = result.uuToJson(true)
@@ -339,10 +311,6 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
                 {
                     let vc = UIActivityViewController(activityItems: [file], applicationActivities: nil)
                     self.present(vc, animated: true)
-                    
-//                    self.isExportingPeripheral = false
-//                    self.exportedFileUrl = file
-//                    self.exportShareSheetVisible = true
                 }
             }
             catch (let err)
@@ -352,19 +320,6 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
         }
     }
 }
-
-//class CustomPeripheralFactory: UUPeripheralFactory<CustomPeripheral>
-//{
-//    public override init()
-//    {
-//        super.init()
-//    }
-//    
-//    override func create(_ dispatchQueue: DispatchQueue, _ centralManager: UUCentralManager, _ peripheral: CBPeripheral) -> CustomPeripheral
-//    {
-//        return CustomPeripheral(dispatchQueue: dispatchQueue, centralManager: centralManager, peripheral: peripheral)
-//    }
-//}
 
 class PeripheralFilter: UUPeripheralFilter
 {
