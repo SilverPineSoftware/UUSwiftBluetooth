@@ -6,6 +6,7 @@ import UUSwiftBluetooth
 final class ScannerViewModel: ObservableObject
 {
     @Published private(set) var peripherals: [PeripheralSnapshot] = []
+    @Published private(set) var sortOrder: SortOrder = .signalStrength
     @Published private(set) var isScanning = false
     @Published private(set) var isStopping = false
     @Published private(set) var status = "Ready to scan"
@@ -21,20 +22,21 @@ final class ScannerViewModel: ObservableObject
         self.stack = stack
     }
 
-    func start(allowDuplicates: Bool)
+    func start(allowDuplicates: Bool, sortOrder: SortOrder = .signalStrength)
     {
         guard !wantsScanning, !isStopping else
         {
             return
         }
 
+        self.sortOrder = sortOrder
         errorMessage = nil
         wantsScanning = true
         status = "Starting Bluetooth…"
         configureIfNeeded()
         scanner?.config = UUPeripheralScannerConfig(
             allowDuplicates: allowDuplicates,
-            peripheralSorting: UUPeripheralRssiComparator())
+            peripheralSorting: sortOrder.sortComparator)
         peripherals = []
         isScanning = true
         scanner?.start()

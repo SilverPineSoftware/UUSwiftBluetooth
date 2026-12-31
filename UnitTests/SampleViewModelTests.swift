@@ -20,11 +20,38 @@ final class SampleViewModelTests: XCTestCase
     {
         let stack = SampleTestStack()
         let model = ScannerViewModel(stack: stack)
-        model.start(allowDuplicates: true)
-        model.start(allowDuplicates: false)
+        model.start(allowDuplicates: true, sortOrder: .localNameZA)
+        model.start(allowDuplicates: false, sortOrder: .signalStrength)
         XCTAssertTrue(model.isScanning)
         XCTAssertEqual(stack.testScanner.startCount, 1)
         XCTAssertTrue(stack.testScanner.config.allowDuplicates)
+        XCTAssertEqual(model.sortOrder, .localNameZA)
+        XCTAssertTrue(stack.testScanner.config.peripheralSorting is UUPeripheralFriendlyNameComparator)
+        XCTAssertEqual(stack.testScanner.config.peripheralSorting?.ascending, false)
+    }
+
+    func testSelectedSortOrderConfiguresScanner()
+    {
+        for order in SortOrder.allCases
+        {
+            let stack = SampleTestStack()
+            let model = ScannerViewModel(stack: stack)
+            model.start(allowDuplicates: false, sortOrder: order)
+            XCTAssertEqual(model.sortOrder, order)
+            let comparator = stack.testScanner.config.peripheralSorting
+            switch order
+            {
+                case .signalStrength:
+                    XCTAssertTrue(comparator is UUPeripheralRssiComparator)
+                    XCTAssertEqual(comparator?.ascending, false)
+                case .localNameAZ, .localNameZA:
+                    XCTAssertTrue(comparator is UUPeripheralFriendlyNameComparator)
+                    XCTAssertEqual(comparator?.ascending, order == .localNameAZ)
+                case .discoveryTimeFirstToLast, .discoveryTimeLastToFirst:
+                    XCTAssertTrue(comparator is UUPeripheralFirstDiscoveryTimeComparator)
+                    XCTAssertEqual(comparator?.ascending, order == .discoveryTimeFirstToLast)
+            }
+        }
     }
 
     func testStopPreventsRestartUntilScannerFinishes() async

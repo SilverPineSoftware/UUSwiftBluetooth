@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        AAB300000000000000000004 =
+        {
+            isa = PBXBuildFile;
+            fileRef = AAB200000000000000000004;
+        };
 		0811F5762DC7F5460067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F5752DC7F5460067E8E6 /* UUSwiftTestCoreUX */; };
 		0811F57C2DC8661B0067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F57B2DC8661B0067E8E6 /* UUSwiftTestCoreUX */; };
 		08E9583D2DD26C7C007A0C97 /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
@@ -120,6 +125,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+        AAB200000000000000000004 =
+        {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = Sample/Model/SortOrder.swift;
+            sourceTree = SOURCE_ROOT;
+        };
 		0821105D3075B71600AAA213 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		08730C1A30E6A0BA007FBC9F /* Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		089AE4812E1048470094C577 /* UnitTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = UnitTests.xctestplan; path = TestPlans/UnitTests.xctestplan; sourceTree = "<group>"; };
@@ -271,6 +283,7 @@
 		AAB400000000000000000001 /* Sample Test Sources */ = {
 			isa = PBXGroup;
 			children = (
+				AAB200000000000000000004 /* Sample/Model/SortOrder.swift */,
 				AAB200000000000000000000 /* Sample/Model/AppScreen.swift */,
 				AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */,
 				AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */,
@@ -568,6 +581,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAB300000000000000000004 /* Sample/Model/SortOrder.swift in Sources */,
 				AAB300000000000000000000 /* Sample/Model/AppScreen.swift in Sources */,
 				AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */,
 				AAB300000000000000000002 /* Sample/ViewModel/MenuViewModel.swift in Sources */,

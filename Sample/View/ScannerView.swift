@@ -4,7 +4,13 @@ struct ScannerView: View
 {
     @ObservedObject var viewModel: ScannerViewModel
     @AppStorage("scanningAllowDuplicates") private var allowDuplicates = false
+    @AppStorage("sortOrder") private var sortOrder: SortOrder = .signalStrength
     @State private var selectedPeripheral: PeripheralSnapshot?
+
+    private var displaySortOrder: SortOrder
+    {
+        viewModel.peripherals.isEmpty ? sortOrder : viewModel.sortOrder
+    }
 
     var body: some View
     {
@@ -23,7 +29,7 @@ struct ScannerView: View
                     }
                     else
                     {
-                        viewModel.start(allowDuplicates: allowDuplicates)
+                        viewModel.start(allowDuplicates: allowDuplicates, sortOrder: sortOrder)
                     }
                 }
                 .accessibilityLabel(viewModel.isScanning ? "Pause scanning" : "Start scanning")
@@ -32,7 +38,7 @@ struct ScannerView: View
                 .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 15))
             }
 
-            Text("\(viewModel.peripherals.count) nearby peripherals")
+            Text("\(viewModel.peripherals.count) nearby peripherals · \(displaySortOrder.friendlyName)")
                 .font(.uuBody)
                 .foregroundStyle(Color.textLabel)
                 .uuLeadingFullWidthStyle()

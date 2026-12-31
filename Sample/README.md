@@ -15,7 +15,7 @@ To reuse the UI foundation in another sample, copy the menu view/model, `AppScre
 
 ## Behavior
 
-Bluetooth initialization and the system permission prompt happen only after **Play** in the scanner header. Each scan clears the previous results and sorts by strongest RSSI. Duplicate advertisements are opt-in and persisted with `@AppStorage`. Scanning stops when opening the menu, selecting a peripheral, leaving the scanner, or making the scene inactive. Returning does not automatically restart scanning. Start is disabled while an asynchronous stop is finishing.
+Bluetooth initialization and the system permission prompt happen only after **Play** in the scanner header. Each scan clears the previous results and uses the persisted sort order from Settings: signal strength (the default), local name A–Z/Z–A, or discovery time oldest/newest first. The scanner subtitle shows the order used for the displayed results; settings changes apply to the next scan. Duplicate advertisements are opt-in and persisted with `@AppStorage`. Scanning stops when opening the menu, selecting a peripheral, leaving the scanner, or making the scene inactive. Returning does not automatically restart scanning. Start is disabled while an asynchronous stop is finishing.
 
 Peripheral details show an immutable advertisement snapshot, including identifier, RSSI, connectability, advertised services, manufacturer bytes, and the last advertisement timestamp. The sample does not connect to peripherals or perform GATT reads or writes.
 
