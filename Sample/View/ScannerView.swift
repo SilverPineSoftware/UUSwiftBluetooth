@@ -1,0 +1,114 @@
+import SwiftUI
+
+struct ScannerView: View
+{
+    @ObservedObject var viewModel: ScannerViewModel
+    @AppStorage("scanningAllowDuplicates") private var allowDuplicates = false
+    @State private var selectedPeripheral: PeripheralSnapshot?
+
+    var body: some View
+    {
+        VStack(spacing: 0)
+        {
+            MenuHeaderView(title: AppScreen.scanner.description)
+            {
+                ImageButton(
+                    systemImage: viewModel.isScanning ? "pause.fill" : "play.fill",
+                    width: 24,
+                    height: 24)
+                {
+                    if viewModel.isScanning
+                    {
+                        viewModel.stop()
+                    }
+                    else
+                    {
+                        viewModel.start(allowDuplicates: allowDuplicates)
+                    }
+                }
+                .accessibilityLabel(viewModel.isScanning ? "Pause scanning" : "Start scanning")
+                .disabled(viewModel.isStopping)
+                .opacity(viewModel.isStopping ? 0.5 : 1)
+                .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 15))
+            }
+
+            Text("\(viewModel.peripherals.count) nearby peripherals")
+                .font(.uuBody)
+                .foregroundStyle(Color.textLabel)
+                .uuLeadingFullWidthStyle()
+                .padding(EdgeInsets(top: 4, leading: AppStyling.horizontalPadding, bottom: 10, trailing: AppStyling.horizontalPadding))
+
+            Divider()
+
+            List
+            {
+                if let message = viewModel.errorMessage
+                {
+                    Text(message)
+                        .foregroundStyle(.red)
+                        .font(.callout)
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                }
+                if viewModel.peripherals.isEmpty
+                {
+                    ListSection(viewModel.isScanning ? "Looking for devices…" : "No peripherals yet")
+                    {
+                        Text("Use the play button above to scan for nearby Bluetooth devices. Devices appear here as they are discovered.")
+                            .uuBodyStyle()
+                    }
+                }
+                ForEach(viewModel.peripherals)
+                { peripheral in
+                    Button
+                    {
+                        viewModel.stop()
+                        selectedPeripheral = peripheral
+                    }
+                    label:
+                    {
+                        PeripheralRowView(peripheral: peripheral)
+                    }
+                    .buttonStyle(.plain)
+                    .applyCardStyle()
+                }
+            }
+            .applyListStyle()
+        }
+        .onDisappear(perform: viewModel.stop)
+        .sheet(item: $selectedPeripheral)
+        { peripheral in
+            PeripheralDetailView(peripheral: peripheral)
+        }
+    }
+}
+
+private struct PeripheralRowView: View
+{
+    let peripheral: PeripheralSnapshot
+
+    var body: some View
+    {
+        HStack(alignment: .center)
+        {
+            VStack(alignment: .leading, spacing: 8)
+            {
+                Text(peripheral.name)
+                    .font(.title2)
+                Text(peripheral.id.uuidString)
+                    .font(.caption.monospaced())
+                    .foregroundStyle(.secondary)
+                Text("\(peripheral.rssi) dBm")
+                    .font(.body.monospaced())
+                Text(peripheral.isConnectable ? "Connectable" : "Not connectable")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Image(systemName: "chevron.right")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+    }
+}

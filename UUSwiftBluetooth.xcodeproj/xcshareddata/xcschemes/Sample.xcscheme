@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "08A2091D26C7092B008F3534"
+               BlueprintIdentifier = "08730C1930E6A0BA007FBC9F"
                BuildableName = "Sample.app"
                BlueprintName = "Sample"
                ReferencedContainer = "container:UUSwiftBluetooth.xcodeproj">
@@ -45,7 +45,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "08A2091D26C7092B008F3534"
+            BlueprintIdentifier = "08730C1930E6A0BA007FBC9F"
             BuildableName = "Sample.app"
             BlueprintName = "Sample"
             ReferencedContainer = "container:UUSwiftBluetooth.xcodeproj">
@@ -62,7 +62,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "08A2091D26C7092B008F3534"
+            BlueprintIdentifier = "08730C1930E6A0BA007FBC9F"
             BuildableName = "Sample.app"
             BlueprintName = "Sample"
             ReferencedContainer = "container:UUSwiftBluetooth.xcodeproj">

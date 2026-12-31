@@ -9,9 +9,6 @@
 /* Begin PBXBuildFile section */
 		0811F5762DC7F5460067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F5752DC7F5460067E8E6 /* UUSwiftTestCoreUX */; };
 		0811F57C2DC8661B0067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F57B2DC8661B0067E8E6 /* UUSwiftTestCoreUX */; };
-		08A2093526C70E3D008F3534 /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
-		08A2093626C70E3D008F3534 /* UUSwiftBluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		08AD81882DD8598200ED4E99 /* UUSwiftCore in Frameworks */ = {isa = PBXBuildFile; productRef = 08AD81872DD8598200ED4E99 /* UUSwiftCore */; };
 		08E9583D2DD26C7C007A0C97 /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
 		08E9583E2DD26C7C007A0C97 /* UUSwiftBluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		08E958412DD26C81007A0C97 /* UUSwiftTestCore in Frameworks */ = {isa = PBXBuildFile; productRef = 08E958402DD26C81007A0C97 /* UUSwiftTestCore */; };
@@ -21,17 +18,16 @@
 		08F620482C27BC4000A93EDC /* UUSwiftBluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		08F6204A2C27BC5000A93EDC /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
 		08F6204B2C27BC5000A93EDC /* UUSwiftBluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AAB100000000000000000001 /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
+		AAB100000000000000000002 /* UUSwiftBluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AAB300000000000000000000 /* Sample/Model/AppScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000000 /* Sample/Model/AppScreen.swift */; };
+		AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */; };
+		AAB300000000000000000002 /* Sample/ViewModel/MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */; };
+		AAB300000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift */; };
 		C5C67CD026C60A0E004DF50D /* UUSwiftCore in Frameworks */ = {isa = PBXBuildFile; productRef = C5C67CCF26C60A0E004DF50D /* UUSwiftCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		08A2093726C70E3D008F3534 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C67CB426C6098E004DF50D /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C5C67CBC26C6098E004DF50D;
-			remoteInfo = UUSwiftBluetooth;
-		};
 		08E958382DD26C6F007A0C97 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C5C67CB426C6098E004DF50D /* Project object */;
@@ -67,20 +63,16 @@
 			remoteGlobalIDString = C5C67CBC26C6098E004DF50D;
 			remoteInfo = UUSwiftBluetooth;
 		};
+		AAB100000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C5C67CB426C6098E004DF50D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C5C67CBC26C6098E004DF50D;
+			remoteInfo = UUSwiftBluetooth;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		08A2093926C70E3D008F3534 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				08A2093626C70E3D008F3534 /* UUSwiftBluetooth.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		08E9583F2DD26C7C007A0C97 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -114,17 +106,32 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAB100000000000000000004 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				AAB100000000000000000002 /* UUSwiftBluetooth.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0821105D3075B71600AAA213 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		08730C1A30E6A0BA007FBC9F /* Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		089AE4812E1048470094C577 /* UnitTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = UnitTests.xctestplan; path = TestPlans/UnitTests.xctestplan; sourceTree = "<group>"; };
 		089AE4862E1049FE0094C577 /* LiveTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = LiveTests.xctestplan; path = TestPlans/LiveTests.xctestplan; sourceTree = "<group>"; };
-		08A2091E26C7092B008F3534 /* Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		08A2800130728A500076C2D0 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 		08E958332DD26C6F007A0C97 /* LiveTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		08F620262C27AAD900A93EDC /* UnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		08F620372C27BB8D00A93EDC /* TestHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAB200000000000000000000 /* Sample/Model/AppScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/AppScreen.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/PeripheralSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/MenuViewModel.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/ScannerViewModel.swift; sourceTree = SOURCE_ROOT; };
 		C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = UUSwiftBluetooth.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C5C67CC826C609D6004DF50D /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		C5C67CC926C609D6004DF50D /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -152,13 +159,6 @@
 				Info.plist,
 			);
 			target = C5C67CBC26C6098E004DF50D /* Library */;
-		};
-		0818127A306DDDA900B37495 /* Exceptions for "Sample" folder in "Sample" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 08A2091D26C7092B008F3534 /* Sample */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -195,17 +195,14 @@
 			path = Library;
 			sourceTree = "<group>";
 		};
-		08181261306DDD9A00B37495 /* Sample */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0818127A306DDDA900B37495 /* Exceptions for "Sample" folder in "Sample" target */,
-			);
-			path = Sample;
-			sourceTree = "<group>";
-		};
 		0821129D307BC47C00AAA213 /* reviews */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = reviews;
+			sourceTree = "<group>";
+		};
+		08730C1B30E6A0BA007FBC9F /* Sample */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sample;
 			sourceTree = "<group>";
 		};
 		08A27FF3307288F90076C2D0 /* .uu-agents */ = {
@@ -216,12 +213,11 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		08A2091B26C7092B008F3534 /* Frameworks */ = {
+		08730C1730E6A0BA007FBC9F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				08A2093526C70E3D008F3534 /* UUSwiftBluetooth.framework in Frameworks */,
-				08AD81882DD8598200ED4E99 /* UUSwiftCore in Frameworks */,
+				AAB100000000000000000001 /* UUSwiftBluetooth.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,9 +268,21 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		AAB400000000000000000001 /* Sample Test Sources */ = {
+			isa = PBXGroup;
+			children = (
+				AAB200000000000000000000 /* Sample/Model/AppScreen.swift */,
+				AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */,
+				AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */,
+				AAB200000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift */,
+			);
+			name = "Sample Test Sources";
+			sourceTree = "<group>";
+		};
 		C5C67CB326C6098E004DF50D = {
 			isa = PBXGroup;
 			children = (
+				AAB400000000000000000001 /* Sample Test Sources */,
 				08A27FF3307288F90076C2D0 /* .uu-agents */,
 				0821129D307BC47C00AAA213 /* reviews */,
 				089AE4812E1048470094C577 /* UnitTests.xctestplan */,
@@ -285,11 +293,11 @@
 				C5C67CCA26C609D6004DF50D /* Package.swift */,
 				0818120D306DDD8500B37495 /* Library */,
 				C5C67CC926C609D6004DF50D /* README.md */,
-				08181261306DDD9A00B37495 /* Sample */,
 				08016F412E15208B00C0E647 /* TestHost */,
 				08016F352E15205D00C0E647 /* TestShared */,
 				08016F212E144F0300C0E647 /* UnitTests */,
 				08016F3A2E15207A00C0E647 /* LiveTests */,
+				08730C1B30E6A0BA007FBC9F /* Sample */,
 				C5C67CBE26C6098F004DF50D /* Products */,
 				08A2093426C70E3D008F3534 /* Frameworks */,
 			);
@@ -299,10 +307,10 @@
 			isa = PBXGroup;
 			children = (
 				C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */,
-				08A2091E26C7092B008F3534 /* Sample.app */,
 				08F620262C27AAD900A93EDC /* UnitTests.xctest */,
 				08F620372C27BB8D00A93EDC /* TestHost.app */,
 				08E958332DD26C6F007A0C97 /* LiveTests.xctest */,
+				08730C1A30E6A0BA007FBC9F /* Sample.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -320,26 +328,28 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		08A2091D26C7092B008F3534 /* Sample */ = {
+		08730C1930E6A0BA007FBC9F /* Sample */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 08A2092F26C7092E008F3534 /* Build configuration list for PBXNativeTarget "Sample" */;
+			buildConfigurationList = 08730C2230E6A0BB007FBC9F /* Build configuration list for PBXNativeTarget "Sample" */;
 			buildPhases = (
-				08A2091A26C7092B008F3534 /* Sources */,
-				08A2091B26C7092B008F3534 /* Frameworks */,
-				08A2091C26C7092B008F3534 /* Resources */,
-				08A2093926C70E3D008F3534 /* Embed Frameworks */,
+				08730C1630E6A0BA007FBC9F /* Sources */,
+				08730C1730E6A0BA007FBC9F /* Frameworks */,
+				08730C1830E6A0BA007FBC9F /* Resources */,
+				AAB100000000000000000004 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				08A2093826C70E3D008F3534 /* PBXTargetDependency */,
+				AAB100000000000000000005 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				08181261306DDD9A00B37495 /* Sample */,
+				08730C1B30E6A0BA007FBC9F /* Sample */,
 			);
 			name = Sample;
-			productName = UUSwiftBluetoothTester;
-			productReference = 08A2091E26C7092B008F3534 /* Sample.app */;
+			packageProductDependencies = (
+			);
+			productName = Sample;
+			productReference = 08730C1A30E6A0BA007FBC9F /* Sample.app */;
 			productType = "com.apple.product-type.application";
 		};
 		08E958322DD26C6F007A0C97 /* LiveTests */ = {
@@ -452,12 +462,12 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				CLASSPREFIX = UU;
-				LastSwiftUpdateCheck = 1640;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2700;
 				ORGANIZATIONNAME = "Silverpine Software, LLC.";
 				TargetAttributes = {
-					08A2091D26C7092B008F3534 = {
-						CreatedOnToolsVersion = 12.5.1;
+					08730C1930E6A0BA007FBC9F = {
+						CreatedOnToolsVersion = 27.3;
 					};
 					08E958322DD26C6F007A0C97 = {
 						CreatedOnToolsVersion = 16.3;
@@ -493,7 +503,7 @@
 			projectRoot = "";
 			targets = (
 				C5C67CBC26C6098E004DF50D /* Library */,
-				08A2091D26C7092B008F3534 /* Sample */,
+				08730C1930E6A0BA007FBC9F /* Sample */,
 				08F620252C27AAD900A93EDC /* UnitTests */,
 				08F620362C27BB8D00A93EDC /* TestHost */,
 				08E958322DD26C6F007A0C97 /* LiveTests */,
@@ -502,7 +512,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		08A2091C26C7092B008F3534 /* Resources */ = {
+		08730C1830E6A0BA007FBC9F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -540,7 +550,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		08A2091A26C7092B008F3534 /* Sources */ = {
+		08730C1630E6A0BA007FBC9F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -558,6 +568,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAB300000000000000000000 /* Sample/Model/AppScreen.swift in Sources */,
+				AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */,
+				AAB300000000000000000002 /* Sample/ViewModel/MenuViewModel.swift in Sources */,
+				AAB300000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -578,11 +592,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		08A2093826C70E3D008F3534 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C5C67CBC26C6098E004DF50D /* Library */;
-			targetProxy = 08A2093726C70E3D008F3534 /* PBXContainerItemProxy */;
-		};
 		08E958392DD26C6F007A0C97 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = C5C67CBC26C6098E004DF50D /* Library */;
@@ -608,42 +617,88 @@
 			target = C5C67CBC26C6098E004DF50D /* Library */;
 			targetProxy = 08F6204C2C27BC5000A93EDC /* PBXContainerItemProxy */;
 		};
+		AAB100000000000000000005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C5C67CBC26C6098E004DF50D /* Library */;
+			targetProxy = AAB100000000000000000003 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		08A2093026C7092E008F3534 /* Debug */ = {
+		08730C2330E6A0BB007FBC9F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = Sample/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SVT6H48N2C;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "UU Bluetooth";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Scan for nearby Bluetooth peripherals and inspect their advertisements.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.silverpine.uu.bluetooth.tester;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.silverpine.uu.bluetooth.sample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		08A2093126C7092E008F3534 /* Release */ = {
+		08730C2430E6A0BB007FBC9F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = Sample/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SVT6H48N2C;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "UU Bluetooth";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Scan for nearby Bluetooth peripherals and inspect their advertisements.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.silverpine.uu.bluetooth.tester;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.silverpine.uu.bluetooth.sample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1010,11 +1065,11 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		08A2092F26C7092E008F3534 /* Build configuration list for PBXNativeTarget "Sample" */ = {
+		08730C2230E6A0BB007FBC9F /* Build configuration list for PBXNativeTarget "Sample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				08A2093026C7092E008F3534 /* Debug */,
-				08A2093126C7092E008F3534 /* Release */,
+				08730C2330E6A0BB007FBC9F /* Debug */,
+				08730C2430E6A0BB007FBC9F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1095,11 +1150,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 08F620302C27B72500A93EDC /* XCRemoteSwiftPackageReference "UUSwiftTestCore" */;
 			productName = UUSwiftTestCoreUX;
-		};
-		08AD81872DD8598200ED4E99 /* UUSwiftCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C5C67CCE26C60A0E004DF50D /* XCRemoteSwiftPackageReference "UUSwiftCore" */;
-			productName = UUSwiftCore;
 		};
 		08E958402DD26C81007A0C97 /* UUSwiftTestCore */ = {
 			isa = XCSwiftPackageProductDependency;
