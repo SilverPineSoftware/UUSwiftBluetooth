@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ScannerView: View
 {
@@ -79,10 +80,7 @@ struct ScannerView: View
                         }
                         header:
                         {
-                            Text(group.title)
-                                .font(.headline.monospaced())
-                                .foregroundStyle(Color.textLabel)
-                                .textCase(nil)
+                            CopyableGroupHeader(title: group.title)
                         }
                     }
                 }
@@ -142,6 +140,61 @@ private struct PeripheralRowView: View
             Image(systemName: "chevron.right")
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
+        }
+    }
+}
+
+
+private struct CopyableGroupHeader: View
+{
+    let title: String
+    @State private var copyID: UUID?
+
+    var body: some View
+    {
+        Button
+        {
+            UIPasteboard.general.string = title
+            copyID = UUID()
+        }
+        label:
+        {
+            HStack
+            {
+                Text(title)
+                    .font(.headline.monospaced())
+                    .foregroundStyle(Color.textLabel)
+                Spacer()
+                if copyID != nil
+                {
+                    Text("Copied")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .textCase(nil)
+        .accessibilityLabel(title)
+        .accessibilityHint("Copies the group header to the clipboard")
+        .accessibilityValue(copyID == nil ? "" : "Copied")
+        .task(id: copyID)
+        {
+            guard copyID != nil else
+            {
+                return
+            }
+            do
+            {
+                try await Task.sleep(for: .seconds(1.5))
+            }
+            catch
+            {
+                return
+            }
+            copyID = nil
         }
     }
 }
