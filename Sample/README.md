@@ -19,6 +19,8 @@ Bluetooth initialization and the system permission prompt happen only after **Pl
 
 Peripheral details show an immutable advertisement snapshot, including identifier, RSSI, connectability, advertised services, manufacturer bytes, and the last advertisement timestamp. The sample does not connect to peripherals or perform GATT reads or writes.
 
+Grouping is persisted separately and changes the displayed results immediately. **None** keeps a flat list. **Primary Service** groups by the first advertised service UUID, orders group headers by UUID, and places devices without advertised services last. A peripheral appears once, even if it advertises multiple services. The scanner's selected sorting is preserved within each group.
+
 ## Validation
 
 Build the sample:

@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        AAB300000000000000000005 =
+        {
+            isa = PBXBuildFile;
+            fileRef = AAB200000000000000000005;
+        };
         AAB300000000000000000004 =
         {
             isa = PBXBuildFile;
@@ -125,6 +130,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+        AAB200000000000000000005 =
+        {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = Sample/Model/PeripheralGrouping.swift;
+            sourceTree = SOURCE_ROOT;
+        };
         AAB200000000000000000004 =
         {
             isa = PBXFileReference;
@@ -283,6 +295,7 @@
 		AAB400000000000000000001 /* Sample Test Sources */ = {
 			isa = PBXGroup;
 			children = (
+				AAB200000000000000000005 /* PeripheralGrouping.swift */,
 				AAB200000000000000000004 /* Sample/Model/SortOrder.swift */,
 				AAB200000000000000000000 /* Sample/Model/AppScreen.swift */,
 				AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */,
@@ -581,6 +594,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAB300000000000000000005 /* PeripheralGrouping.swift in Sources */,
 				AAB300000000000000000004 /* Sample/Model/SortOrder.swift in Sources */,
 				AAB300000000000000000000 /* Sample/Model/AppScreen.swift in Sources */,
 				AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */,

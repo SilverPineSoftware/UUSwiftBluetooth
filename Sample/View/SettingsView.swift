@@ -6,6 +6,8 @@ struct SettingsView: View
 
     @AppStorage("sortOrder") private var sortOrder: SortOrder = .signalStrength
 
+    @AppStorage("peripheralGrouping") private var grouping: PeripheralGrouping = .none
+
     var body: some View
     {
         VStack(spacing: 0)
@@ -49,6 +51,38 @@ struct SettingsView: View
                         .accessibilityAddTraits(sortOrder == order ? .isSelected : [])
                     }
                     Text("The selected sort order applies to the next scan.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 8)
+                }
+                ListSection("Grouping")
+                {
+                    ForEach(PeripheralGrouping.allCases, id: \.self)
+                    { option in
+                        Button
+                        {
+                            grouping = option
+                        }
+                        label:
+                        {
+                            HStack
+                            {
+                                Text(option.friendlyName)
+                                    .font(.uuBody)
+                                    .foregroundColor(.primary)
+                                Spacer()
+                                Image(systemName: "checkmark")
+                                    .foregroundStyle(Color.accentColor)
+                                    .opacity(grouping == option ? 1 : 0)
+                                    .accessibilityHidden(true)
+                            }
+                            .padding(.vertical, 8)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(grouping == option ? .isSelected : [])
+                    }
+                    Text("Primary Service uses the first advertised service UUID. Devices without an advertised service appear in a separate group. The selected sort order is preserved within each group.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.top, 8)

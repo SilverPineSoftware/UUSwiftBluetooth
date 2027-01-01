@@ -5,6 +5,7 @@ struct ScannerView: View
     @ObservedObject var viewModel: ScannerViewModel
     @AppStorage("scanningAllowDuplicates") private var allowDuplicates = false
     @AppStorage("sortOrder") private var sortOrder: SortOrder = .signalStrength
+    @AppStorage("peripheralGrouping") private var grouping: PeripheralGrouping = .none
     @State private var selectedPeripheral: PeripheralSnapshot?
 
     private var displaySortOrder: SortOrder
@@ -64,19 +65,26 @@ struct ScannerView: View
                             .uuBodyStyle()
                     }
                 }
-                ForEach(viewModel.peripherals)
-                { peripheral in
-                    Button
-                    {
-                        viewModel.stop()
-                        selectedPeripheral = peripheral
+                if grouping == .none
+                {
+                    peripheralRows(viewModel.peripherals)
+                }
+                else
+                {
+                    ForEach(grouping.groups(viewModel.peripherals))
+                    { group in
+                        Section
+                        {
+                            peripheralRows(group.peripherals)
+                        }
+                        header:
+                        {
+                            Text(group.title)
+                                .font(.headline.monospaced())
+                                .foregroundStyle(Color.textLabel)
+                                .textCase(nil)
+                        }
                     }
-                    label:
-                    {
-                        PeripheralRowView(peripheral: peripheral)
-                    }
-                    .buttonStyle(.plain)
-                    .applyCardStyle()
                 }
             }
             .applyListStyle()
@@ -87,6 +95,25 @@ struct ScannerView: View
             PeripheralDetailView(peripheral: peripheral)
         }
     }
+
+    private func peripheralRows(_ peripherals: [PeripheralSnapshot]) -> some View
+    {
+        ForEach(peripherals)
+        { peripheral in
+            Button
+            {
+                viewModel.stop()
+                selectedPeripheral = peripheral
+            }
+            label:
+            {
+                PeripheralRowView(peripheral: peripheral)
+            }
+            .buttonStyle(.plain)
+            .applyCardStyle()
+        }
+    }
+
 }
 
 private struct PeripheralRowView: View
