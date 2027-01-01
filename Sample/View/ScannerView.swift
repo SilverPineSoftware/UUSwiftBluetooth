@@ -88,9 +88,17 @@ struct ScannerView: View
             .applyListStyle()
         }
         .onDisappear(perform: viewModel.stop)
-        .sheet(item: $selectedPeripheral)
-        { peripheral in
-            PeripheralDetailView(peripheral: peripheral)
+        .navigationDestination(item: $selectedPeripheral)
+        { snapshot in
+            if let peripheral = viewModel.peripheral(identifier: snapshot.id)
+            {
+                PeripheralDetailView(snapshot: snapshot, peripheral: peripheral, centralManager: viewModel.centralManager)
+            }
+            else
+            {
+                ContentUnavailableView("Peripheral unavailable", systemImage: "exclamationmark.triangle", description: Text("Go back and scan again to rediscover this device."))
+                    .toolbar(.visible, for: .navigationBar)
+            }
         }
     }
 

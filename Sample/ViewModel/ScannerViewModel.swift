@@ -22,6 +22,16 @@ final class ScannerViewModel: ObservableObject
         self.stack = stack
     }
 
+    var centralManager: UUCentralManager
+    {
+        stack.centralManager
+    }
+
+    func peripheral(identifier: UUID) -> UUPeripheral?
+    {
+        scanner?.getPeripheral(identifier: identifier)
+    }
+
     func start(allowDuplicates: Bool, sortOrder: SortOrder = .signalStrength)
     {
         guard !wantsScanning, !isStopping else

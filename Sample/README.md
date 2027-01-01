@@ -17,7 +17,7 @@ To reuse the UI foundation in another sample, copy the menu view/model, `AppScre
 
 Bluetooth initialization and the system permission prompt happen only after **Play** in the scanner header. Each scan clears the previous results and uses the persisted sort order from Settings: signal strength (the default), local name A–Z/Z–A, or discovery time oldest/newest first. The scanner subtitle shows the order used for the displayed results; settings changes apply to the next scan. Duplicate advertisements are opt-in and persisted with `@AppStorage`. Scanning stops when opening the menu, selecting a peripheral, leaving the scanner, or making the scene inactive. Returning does not automatically restart scanning. Start is disabled while an asynchronous stop is finishing.
 
-Peripheral details show an immutable advertisement snapshot, including identifier, RSSI, connectability, advertised services, manufacturer bytes, and the last advertisement timestamp. The sample does not connect to peripherals or perform GATT reads or writes.
+Peripheral details show an immutable advertisement snapshot, including identifier, RSSI, connectability, advertised services, manufacturer bytes, and the last advertisement timestamp. Selecting a peripheral pushes its information and advertisement screen. **View Services** pushes a separate connection and services screen. **Connect & Discover** connects through the same Bluetooth stack and discovers all services and their characteristics. Select a service to push its metadata and characteristic controls, including properties and HEX/UTF-8 values. Supported actions include reads, writes with/without response, and notifications. Writes without response confirm sending only. The connection stays active while navigating between services and characteristic controls. Returning to peripheral information (or leaving the entire detail flow) disconnects, and stale callbacks cannot update disconnected controls.
 
 Grouping is persisted separately and changes the displayed results immediately. **None** keeps a flat list. **Primary Service** groups by the first advertised service UUID, orders group headers by UUID, and places devices without advertised services last. A peripheral appears once, even if it advertises multiple services. The scanner's selected sorting is preserved within each group.
 
@@ -29,10 +29,10 @@ Build the sample:
 xcodebuild -project UUSwiftBluetooth.xcodeproj -scheme Sample -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-The existing UnitTests target compiles the sample's focused models directly. Its `SampleViewModelTests` use a fake scanner and monitor without creating a native Bluetooth manager:
+The existing UnitTests target compiles the sample's focused models directly. Scanner tests use fake scanners and monitors, grouping tests use immutable fixtures, and peripheral-detail tests use the existing test-only GATT backends without a hardware connection:
 
 ```sh
-xcodebuild -project UUSwiftBluetooth.xcodeproj -scheme Library -testPlan UnitTests -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:UnitTests/SampleViewModelTests CODE_SIGNING_ALLOWED=NO test
+xcodebuild -project UUSwiftBluetooth.xcodeproj -scheme Library -testPlan UnitTests -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:UnitTests/SampleViewModelTests -only-testing:UnitTests/SampleGroupingTests -only-testing:UnitTests/SamplePeripheralDetailTests CODE_SIGNING_ALLOWED=NO test
 ```
 
-On a physical device, verify permission denial, Bluetooth off/on, start/stop/restart, duplicate updates, device details, menu navigation, and backgrounding. Those checks need real Bluetooth hardware.
+On a physical device, verify permission denial, Bluetooth off/on, start/stop/restart, duplicate updates, device details, connection/discovery, reads/writes/notifications, back-navigation cleanup, menu navigation, and backgrounding. Those checks need real Bluetooth hardware.

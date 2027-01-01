@@ -7,16 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-        AAB300000000000000000005 =
-        {
-            isa = PBXBuildFile;
-            fileRef = AAB200000000000000000005;
-        };
-        AAB300000000000000000004 =
-        {
-            isa = PBXBuildFile;
-            fileRef = AAB200000000000000000004;
-        };
 		0811F5762DC7F5460067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F5752DC7F5460067E8E6 /* UUSwiftTestCoreUX */; };
 		0811F57C2DC8661B0067E8E6 /* UUSwiftTestCoreUX in Frameworks */ = {isa = PBXBuildFile; productRef = 0811F57B2DC8661B0067E8E6 /* UUSwiftTestCoreUX */; };
 		08E9583D2DD26C7C007A0C97 /* UUSwiftBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */; };
@@ -34,6 +24,11 @@
 		AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */; };
 		AAB300000000000000000002 /* Sample/ViewModel/MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */; };
 		AAB300000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift */; };
+		AAB300000000000000000004 /* Sample/Model/SortOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000004 /* Sample/Model/SortOrder.swift */; };
+		AAB300000000000000000005 /* Sample/Model/PeripheralGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000005 /* Sample/Model/PeripheralGrouping.swift */; };
+		AAB300000000000000000006 /* Sample/Model/CharacteristicDataFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000006 /* Sample/Model/CharacteristicDataFormat.swift */; };
+		AAB300000000000000000007 /* Sample/ViewModel/CharacteristicViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000007 /* Sample/ViewModel/CharacteristicViewModel.swift */; };
+		AAB300000000000000000008 /* Sample/ViewModel/PeripheralDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB200000000000000000008 /* Sample/ViewModel/PeripheralDetailViewModel.swift */; };
 		C5C67CD026C60A0E004DF50D /* UUSwiftCore in Frameworks */ = {isa = PBXBuildFile; productRef = C5C67CCF26C60A0E004DF50D /* UUSwiftCore */; };
 /* End PBXBuildFile section */
 
@@ -130,20 +125,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-        AAB200000000000000000005 =
-        {
-            isa = PBXFileReference;
-            lastKnownFileType = sourcecode.swift;
-            path = Sample/Model/PeripheralGrouping.swift;
-            sourceTree = SOURCE_ROOT;
-        };
-        AAB200000000000000000004 =
-        {
-            isa = PBXFileReference;
-            lastKnownFileType = sourcecode.swift;
-            path = Sample/Model/SortOrder.swift;
-            sourceTree = SOURCE_ROOT;
-        };
 		0821105D3075B71600AAA213 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		08730C1A30E6A0BA007FBC9F /* Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		089AE4812E1048470094C577 /* UnitTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = UnitTests.xctestplan; path = TestPlans/UnitTests.xctestplan; sourceTree = "<group>"; };
@@ -156,6 +137,11 @@
 		AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/PeripheralSnapshot.swift; sourceTree = SOURCE_ROOT; };
 		AAB200000000000000000002 /* Sample/ViewModel/MenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/MenuViewModel.swift; sourceTree = SOURCE_ROOT; };
 		AAB200000000000000000003 /* Sample/ViewModel/ScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/ScannerViewModel.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000004 /* Sample/Model/SortOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/SortOrder.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000005 /* Sample/Model/PeripheralGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/PeripheralGrouping.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000006 /* Sample/Model/CharacteristicDataFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/Model/CharacteristicDataFormat.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000007 /* Sample/ViewModel/CharacteristicViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/CharacteristicViewModel.swift; sourceTree = SOURCE_ROOT; };
+		AAB200000000000000000008 /* Sample/ViewModel/PeripheralDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample/ViewModel/PeripheralDetailViewModel.swift; sourceTree = SOURCE_ROOT; };
 		C5C67CBD26C6098F004DF50D /* UUSwiftBluetooth.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = UUSwiftBluetooth.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C5C67CC826C609D6004DF50D /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		C5C67CC926C609D6004DF50D /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -295,7 +281,10 @@
 		AAB400000000000000000001 /* Sample Test Sources */ = {
 			isa = PBXGroup;
 			children = (
-				AAB200000000000000000005 /* PeripheralGrouping.swift */,
+				AAB200000000000000000006 /* Sample/Model/CharacteristicDataFormat.swift */,
+				AAB200000000000000000007 /* Sample/ViewModel/CharacteristicViewModel.swift */,
+				AAB200000000000000000008 /* Sample/ViewModel/PeripheralDetailViewModel.swift */,
+				AAB200000000000000000005 /* Sample/Model/PeripheralGrouping.swift */,
 				AAB200000000000000000004 /* Sample/Model/SortOrder.swift */,
 				AAB200000000000000000000 /* Sample/Model/AppScreen.swift */,
 				AAB200000000000000000001 /* Sample/Model/PeripheralSnapshot.swift */,
@@ -594,7 +583,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AAB300000000000000000005 /* PeripheralGrouping.swift in Sources */,
+				AAB300000000000000000006 /* Sample/Model/CharacteristicDataFormat.swift in Sources */,
+				AAB300000000000000000007 /* Sample/ViewModel/CharacteristicViewModel.swift in Sources */,
+				AAB300000000000000000008 /* Sample/ViewModel/PeripheralDetailViewModel.swift in Sources */,
+				AAB300000000000000000005 /* Sample/Model/PeripheralGrouping.swift in Sources */,
 				AAB300000000000000000004 /* Sample/Model/SortOrder.swift in Sources */,
 				AAB300000000000000000000 /* Sample/Model/AppScreen.swift in Sources */,
 				AAB300000000000000000001 /* Sample/Model/PeripheralSnapshot.swift in Sources */,
